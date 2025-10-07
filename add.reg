@@ -1,0 +1,24 @@
+Windows Registry Editor Version 5.00
+
+ 
+
+[HKEY_CLASSES_ROOT\Directory\Background\shell\Archive]
+@="Create Git Archive (src.zip)"
+"IconName"="C:\\Windows\\System32\\cmd.exe"
+
+[HKEY_CLASSES_ROOT\Directory\Background\shell\Archive\command]
+@="cmd.exe /C cd /d %V && git archive -o src.zip HEAD || (echo Error: Failed to create archive. Is this a Git repository with commits? && pause)"
+
+[HKEY_CLASSES_ROOT\Directory\Background\shell\SwitchDevelop]
+@="Switch to develop branch"
+"IconName"="C:\\Windows\\System32\\cmd.exe"
+
+[HKEY_CLASSES_ROOT\Directory\Background\shell\SwitchDevelop\command]
+@="git fetch origin && git checkout -b develop origin/develop && git pull origin develop || (echo Error: Failed to switch to develop branch. Does it exist? && pause)"
+
+[HKEY_CLASSES_ROOT\Directory\Background\shell\ClearBinObj]
+@="Clear bin/obj folders"
+"IconName"="C:\\Windows\\System32\\cmd.exe"
+
+[HKEY_CLASSES_ROOT\Directory\Background\shell\ClearBinObj\command]
+@="cmd.exe /C cd /d %V && for /r %V %%i in (bin,obj) do (if exist %%i rd /s /q %%i) && echo Done. || (echo Error: Failed to delete bin/obj folders. && pause)"

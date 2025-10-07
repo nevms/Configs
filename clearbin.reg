@@ -1,0 +1,8 @@
+Windows Registry Editor Version 5.00
+
+[HKEY_CLASSES_ROOT\Directory\shell\ClearBinObjVs]
+@="Clear bin/obj/.vs folders"
+"IconName"="C:\\Windows\\System32\\cmd.exe"
+
+[HKEY_CLASSES_ROOT\Directory\shell\ClearBinObjVs\command]
+@="cmd.exe /C cd /d %1 && for /r %1 %%i in (bin,obj,.vs) do (if exist %%i rd /s /q %%i) && echo Done. || (echo Error: Failed to delete bin/obj/.vs folders. && pause)"
